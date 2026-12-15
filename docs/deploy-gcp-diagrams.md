@@ -48,39 +48,53 @@ flowchart LR
     run -.->|stdout| logs
 ```
 
-The same as plain text, for a terminal:
 
-```
-                         you (your IP only): curl / Postman / browser
-                                  │  HTTP :80
-                                  ▼
-                   ┌───────────────────────────────┐
-                   │ Cloud Armor "im-gcp-allow-me" │   anyone else → 403
-                   └──────────────┬────────────────┘
-                 ┌────────────────┴────────────────┐
-                 ▼                                 ▼
-      Load balancer IP #1               Load balancer IP #2
-     (im-gcp-organization)                (im-gcp-audit)
-                 │                                 │
- ┌───────────────┼────────── Google Cloud ─────────┼───────────────┐
- │               ▼                                 ▼               │
- │   ┌───────────────────────┐   HTTPS   ┌───────────────────────┐ │
- │   │ organization-service  │◄──────────│     audit-service     │ │
- │   │ Cloud Run  :8081      │  run.app  │ Cloud Run  :8083      │ │
- │   └──────────┬────────────┘  via VPC  └──────────┬────────────┘ │
- │              │       (internal traffic)          │              │
- │   ┌──────────┴──── VPC im-gcp  10.20.0.0/24 ─────┴────────────┐ │
- │   │                         ▼                                 │ │
- │   │            ┌───────────────────────────────┐              │ │
- │   │            │ Cloud SQL Postgres 17         │              │ │
- │   │            │ private IP only               │              │ │
- │   │            │ databases: organization, audit│              │ │
- │   │            └───────────────────────────────┘              │ │
- │   └───────────────────────────────────────────────────────────┘ │
- │                                                                 │
- │   Artifact Registry (images)   Secret Manager (DB passwords)    │
- └─────────────────────────────────────────────────────────────────┘
-```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 2. One request: the audit history test
 
